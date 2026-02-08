@@ -1,0 +1,193 @@
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: system-ui, -apple-system, sans-serif;
+  background: url('House.jpg') no-repeat center center fixed;
+  background-size: cover;
+  min-height: 100vh;
+  color: #e2e8f0;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(15,23,42,0.78);
+  z-index: -1;
+}
+
+.navbar {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  background: rgba(30,41,59,0.88);
+  backdrop-filter: blur(12px);
+  padding: 14px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  border-bottom: 1px solid rgba(148,163,184,0.25);
+}
+
+.navbar.hidden { display: none; }
+
+.nav-links a {
+  color: #cbd5e1;
+  text-decoration: none;
+  margin: 0 20px;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active { color: #60a5fa; }
+
+.profile {
+  position: relative;
+  cursor: pointer;
+}
+
+.profile-display {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.profile-display img {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 2px solid #60a5fa;
+  object-fit: cover;
+}
+
+.profile-display span { font-weight: 500; }
+
+.dropdown {
+  position: absolute;
+  top: 60px;
+  right: 0;
+  background: rgba(30,41,59,0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(148,163,184,0.4);
+  border-radius: 12px;
+  min-width: 160px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+  display: none;
+  z-index: 1001;
+}
+
+.dropdown.show { display: block; }
+
+.dropdown a {
+  display: block;
+  padding: 12px 20px;
+  color: #e2e8f0;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+.dropdown a:hover { background: rgba(96,165,250,0.2); }
+
+.page {
+  width: 92%;
+  max-width: 500px;
+  margin: 100px auto 40px;
+  padding: 32px 24px;
+  background: rgba(30,41,59,0.72);
+  backdrop-filter: blur(10px);
+  border-radius: 24px;
+  border: 1px solid rgba(148,163,184,0.2);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.7s ease-out;
+}
+
+.page.visible { opacity:1; transform:translateY(0); }
+
+h1, h2 { text-align:center; margin-bottom:24px; color:#e2e8f0; }
+
+.cards { display:flex; flex-direction:column; gap:24px; margin:40px 0; }
+
+.card {
+  padding:32px 24px;
+  background: linear-gradient(135deg, #334155, #475569);
+  border-radius:20px;
+  text-align:center;
+  cursor:pointer;
+  transition:all 0.4s ease;
+  border:2px solid #64748b;
+}
+
+.card:hover { transform:scale(1.05); box-shadow:0 15px 40px rgba(0,0,0,0.5); border-color:#94a3b8; }
+
+.card.buy { border-color:#60a5fa; background:linear-gradient(135deg, #1e40af, #3b82f6); }
+.card.sell { border-color:#34d399; background:linear-gradient(135deg, #065f46, #10b981); }
+
+.card h2 { margin-bottom:16px; color:#f1f5f9; }
+.card p { font-size:1.1rem; opacity:0.9; }
+
+label { display:block; margin:18px 0 8px; font-weight:500; color:#cbd5e1; }
+
+input, select {
+  width:100%;
+  padding:14px;
+  border:1px solid #475569;
+  border-radius:12px;
+  background:#1e293b;
+  color:#e2e8f0;
+  font-size:16px;
+}
+
+input:focus, select:focus { border-color:#60a5fa; outline:none; box-shadow:0 0 0 3px rgba(96,165,250,0.3); }
+
+button {
+  width:100%;
+  padding:16px;
+  margin:24px 0 16px;
+  background:#3b82f6;
+  color:white;
+  border:none;
+  border-radius:12px;
+  font-size:17px;
+  cursor:pointer;
+  transition:all 0.3s;
+}
+
+button:hover { background:#2563eb; transform:translateY(-2px); }
+
+.result {
+  margin-top:24px;
+  padding:20px;
+  background:rgba(34,197,94,0.15);
+  border-radius:16px;
+  text-align:center;
+  font-size:1.3rem;
+  border:1px solid #34d399;
+  display:none;
+}
+
+.gallery {
+  margin:40px 0;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:16px;
+}
+
+.gallery img {
+  width:100%;
+  border-radius:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,0.4);
+  transition:transform 0.3s;
+}
+
+.gallery img:hover { transform:scale(1.05); }
+
+.back { text-align:center; margin-top:30px; }
+.back a { color:#93c5fd; text-decoration:none; font-weight:500; }
+.back a:hover { text-decoration:underline; }
+
+.hidden { display:none; }
+.error { color:#fca5a5; text-align:center; margin:12px 0; }

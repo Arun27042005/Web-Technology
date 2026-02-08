@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Coimbatore House Predictor 2026</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- Navbar -->
+<div id="navbar" class="navbar hidden">
+  <div class="nav-links">
+    <a href="#" id="navDashboard" class="active" onclick="showPage('dashboardPage')">Dashboard</a>
+    <a href="#" id="navBuy" onclick="showPage('buyPage')">Buy House</a>
+    <a href="#" id="navSell" onclick="showPage('sellPage')">Sell House</a>
+  </div>
+  <div class="profile" onclick="toggleDropdown()">
+    <div class="profile-display">
+      <img src="Profile.png" alt="Profile">
+      <span>Arun</span>
+    </div>
+    <div id="profileDropdown" class="dropdown">
+      <a href="#" onclick="showSettings()">Settings</a>
+      <a href="#" onclick="logout()">Logout</a>
+    </div>
+  </div>
+</div>
+
+<!-- Login Page -->
+<div id="loginPage" class="page">
+  <h1>Coimbatore House Predictor</h1>
+  <h2>2026 Real Estate</h2>
+  <label>Username</label>
+  <input type="text" id="username" placeholder="" />
+  <label>Password</label>
+  <input type="password" id="password" placeholder="" />
+  <button onclick="login()">Login</button>
+  <p class="error" id="loginError"></p>
+</div>
+
+<!-- Dashboard Page -->
+<div id="dashboardPage" class="page hidden">
+  <h1>Welcome, Arun!</h1>
+  <h2>What would you like to do?</h2>
+  <div class="cards">
+    <div class="card buy" onclick="showPage('buyPage')">
+      <h2>Buy House</h2>
+      <p>Check market estimate</p>
+    </div>
+    <div class="card sell" onclick="showPage('sellPage')">
+      <h2>Sell House</h2>
+      <p>Get expected price</p>
+    </div>
+  </div>
+
+  <div class="gallery">
+    <img src="Modern Villa.jpg" alt="Modern Villa">
+    <img src="Luxury Home.jpg" alt="Luxury Home">
+    <img src="Traditional.jpg" alt="Traditional House">
+  </div>
+</div>
+
+<!-- Buy House Page -->
+<div id="buyPage" class="page hidden">
+  <h2>Buy House - Market Estimate</h2>
+
+  <label>Place / Location (e.g. RS Puram, Vadavalli, Saravanampatti, Peelamedu)</label>
+  <input type="text" id="buyLocation" placeholder="Enter place or village" value="Vadavalli" />
+
+  <label>Built-up Area (sq ft)</label>
+  <input type="number" id="buyArea" placeholder="e.g. 400" min="400" value="400" />
+
+  <label>Bedrooms (BHK)</label>
+  <input type="number" id="buyBHK" min="1" max="6" value="1" />
+
+  <label>Bathrooms</label>
+  <input type="number" id="buyBath" min="1" max="5" value="1" />
+
+  <label>Kitchens</label>
+  <input type="number" id="buyKitchen" min="1" max="3" value="1" />
+
+  <label>Halls / Living Rooms</label>
+  <input type="number" id="buyHall" min="1" max="3" value="1" />
+
+  <button onclick="calculateBuy()">Calculate Buy Price</button>
+
+  <div id="buyResult" class="result"></div>
+
+  <div class="back">
+    <a href="#" onclick="showPage('dashboardPage')">Back to Dashboard</a>
+  </div>
+</div>
+
+<!-- Sell House Page -->
+<div id="sellPage" class="page hidden">
+  <h2>Sell House - Expected Price</h2>
+
+  <label>Place / Location (e.g. RS Puram, Vadavalli, Saravanampatti, Peelamedu)</label>
+  <input type="text" id="sellLocation" placeholder="Enter place or village" value="Vadavalli" />
+
+  <label>Built-up Area (sq ft)</label>
+  <input type="number" id="sellArea" placeholder="e.g. 400" min="400" value="400" />
+
+  <label>Bedrooms (BHK)</label>
+  <input type="number" id="sellBHK" min="1" max="6" value="1" />
+
+  <label>Bathrooms</label>
+  <input type="number" id="sellBath" min="1" max="5" value="1" />
+
+  <label>Kitchens</label>
+  <input type="number" id="sellKitchen" min="1" max="3" value="1" />
+
+  <label>Halls / Living Rooms</label>
+  <input type="number" id="sellHall" min="1" max="3" value="1" />
+
+  <button onclick="calculateSell()">Calculate Sell Price</button>
+
+  <div id="sellResult" class="result"></div>
+
+  <div class="back">
+    <a href="#" onclick="showPage('dashboardPage')">Back to Dashboard</a>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
